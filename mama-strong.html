@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Mama Strong 💪</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{background:#0F0F13;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#F0EEF8;overscroll-behavior:none;}
+::-webkit-scrollbar{display:none;}
+input,button{font-family:inherit;}
+.sx{display:flex;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
+.sx::-webkit-scrollbar{display:none;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef}=React;
+const AC="#C97B5A",BG="#0F0F13",CA="#1A1A22",C2="#22222E",MU="#8888A0",TX="#F0EEF8";
+const CN="✅ C-section safe — gentle on core & scar tissue";
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch{return d;}};
+const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+
+const NF=[
+  {e:"💧",t:"Hydration = Fat Loss",f:"Drinking 500ml of water before each meal can boost metabolism by up to 30% for 90 minutes. Aim for half your body weight (in lbs) in ounces of water daily."},
+  {e:"🥩",t:"Protein is Your Best Friend",f:"Aim for 0.7–1g of protein per pound of body weight. Protein preserves muscle while you lose fat and keeps you full 2–3x longer than carbs."},
+  {e:"🕐",t:"Eat Within 45 Min Post-Workout",f:"After exercise your muscles are primed for nutrients. A protein + carb combo (Greek yogurt + banana) within 45 minutes dramatically improves recovery."},
+  {e:"🥦",t:"Volume Eating Works",f:"Fill half your plate with non-starchy vegetables. High fiber, very low calories — a huge salad is 150 calories vs a handful of chips at 300."},
+  {e:"🍳",t:"Never Skip Breakfast",f:"Eating within 1-2 hours of waking stabilizes blood sugar and prevents overeating later in the day. Even 2 eggs counts as a solid start."},
+  {e:"🚫",t:"Liquid Calories Are Hidden",f:"Flavored coffees, juices, and sodas can add 300-700 calories a day with zero fullness. Switching to water or black coffee is one of the fastest ways to drop weight."},
+  {e:"🌙",t:"Don't Eat Late at Night",f:"Your metabolism slows at night. Stop eating 2-3 hours before bed. Late-night eating is strongly linked to fat storage around the midsection."},
+  {e:"🧈",t:"Healthy Fats Don't Make You Fat",f:"Avocados, olive oil, nuts, and eggs support hormone production (including glute-building hormones!), keep you full, and reduce workout inflammation."},
+  {e:"🍚",t:"Time Your Carbs Around Workouts",f:"Eat carbs before and after workouts when your body uses them for fuel. At other times, stick to protein and vegetables."},
+  {e:"🍌",t:"Pre-Workout Fuel Matters",f:"Eat a banana, oats, or toast 30-60 min before training. Without fuel, your body breaks down muscle for energy — the opposite of what you want."},
+  {e:"🥗",t:"Meal Prep Saves Everything",f:"Spending 1-2 hours Sunday prepping protein means you'll never grab junk food when you're exhausted from mom life."},
+  {e:"🫐",t:"Antioxidants Speed Recovery",f:"Berries, cherries, and dark greens contain antioxidants that reduce post-workout soreness by fighting inflammation."},
+  {e:"🍫",t:"Dark Chocolate Is a Superfood",f:"70%+ dark chocolate contains magnesium (reduces muscle cramps), antioxidants, and compounds that reduce cortisol. A square or two daily is genuinely good for you."},
+  {e:"⚖️",t:"Calorie Deficit Is Not Starvation",f:"A sustainable deficit is only 300-500 calories below maintenance. Eating too little shuts down your metabolism and causes muscle loss. Fuel your body — it's building something."},
+  {e:"🫀",t:"Omega-3s Are Non-Negotiable",f:"Salmon, walnuts, flaxseed, and chia seeds reduce inflammation, support brain health, and help your body USE fat as energy instead of storing it."},
+  {e:"🌅",t:"Morning Protein Sets Your Day",f:"Women who eat 30g of protein at breakfast report less cravings and better workout performance all day. Try 3 eggs + Greek yogurt."},
+  {e:"🫙",t:"Fiber Is Your Gut's Best Friend",f:"Aim for 25-30g of fiber daily. Fiber feeds good gut bacteria, reduces bloating, and slows sugar absorption. Your postpartum gut will thank you."},
+  {e:"🧂",t:"Don't Fear Salt Post-Workout",f:"You lose sodium through sweat. A little extra salt on food after intense exercise actually helps hydration and muscle function."},
+  {e:"🥛",t:"Calcium Supports Fat Loss",f:"Studies show calcium helps the body break down fat cells. Greek yogurt, cottage cheese, and milk are great post-workout options."},
+  {e:"🫁",t:"Cortisol Kills Progress",f:"Chronic stress raises cortisol which signals your body to store belly fat. Sleep 7-8 hours, manage stress, and don't under-eat."},
+];
+
+const QT=[
+  {t:"You grew six humans. You can do anything.",a:"Your Trainer"},
+  {t:"Progress, not perfection. Every rep counts.",a:"Mama Strong"},
+  {t:"Strong moms raise strong kids.",a:"Mama Strong"},
+  {t:"You don't have to be perfect. You just have to show up.",a:"Your Trainer"},
+  {t:"Rest days are part of the plan. You're not quitting — you're recovering.",a:"Mama Strong"},
+  {t:"The body achieves what the mind believes.",a:"Napoleon Hill"},
+  {t:"Don't wish for a good body. Work for it.",a:"Mama Strong"},
+  {t:"She believed she could, so she did.",a:"R.S. Grey"},
+  {t:"Your only competition is who you were yesterday.",a:"Your Trainer"},
+  {t:"The hardest part is starting. You already did that.",a:"Mama Strong"},
+  {t:"Sweat is just your fat crying.",a:"Mama Strong"},
+  {t:"You are stronger than you think. Prove it to yourself today.",a:"Your Trainer"},
+  {t:"A one hour workout is 4% of your day. You've got this.",a:"Mama Strong"},
+  {t:"Every time you work out, you're one step closer to the body you want.",a:"Your Trainer"},
+  {t:"Don't stop when you're tired. Stop when you're done.",a:"Mama Strong"},
+  {t:"Your body hears everything your mind says. Speak kindly.",a:"Your Trainer"},
+  {t:"Six c-sections and still showing up. That's not ordinary. That's legendary.",a:"Mama Strong"},
+  {t:"The pain you feel today will be the strength you feel tomorrow.",a:"Your Trainer"},
+  {t:"Consistency over intensity — every time.",a:"Mama Strong"},
+  {t:"You are not just a mom. You are a woman building herself back up. That takes courage.",a:"Your Trainer"},
+];
+
+const WC={
+  warmup:[
+    {name:"March in Place",dur:60,tip:"Lift knees high, pump arms. Gets the heart rate up gently.",cs:true},
+    {name:"Hip Circles",dur:45,tip:"Hands on hips, big circles each direction. Lubricates the hip joints.",cs:true},
+    {name:"Arm Circles",dur:30,tip:"Forward 15 seconds, backward 15 seconds. Warms up the shoulders.",cs:true},
+    {name:"Leg Swings",dur:30,tip:"Hold wall, swing one leg forward and back. Opens hip flexors.",cs:true},
+    {name:"Bodyweight Squat (slow)",dur:45,tip:"Take 3 seconds down, 3 up. Just warming the joints — no intensity yet.",cs:true},
+    {name:"Cat-Cow",dur:45,tip:"On all fours, 5-6 slow cycles. Wakes up the spine and core.",cs:true},
+    {name:"Side Step",dur:30,tip:"Step side to side, arms swinging. Gets the glutes warm.",cs:true},
+  ],
+  cooldown:[
+    {name:"Standing Forward Fold",dur:45,tip:"Feet hip-width, fold over slowly. Releases the hamstrings and lower back.",cs:true},
+    {name:"Child's Pose",dur:60,tip:"Arms forward, knees wide. Let the spine decompress.",cs:true},
+    {name:"Lying Figure-4 Stretch",dur:45,tip:"On back, cross ankle over knee and pull toward chest. Deep glute release.",cs:true},
+    {name:"Cat-Cow (slow)",dur:45,tip:"Post-workout version — much slower and more meditative.",cs:true},
+    {name:"Seated Spinal Twist",dur:45,tip:"Each side. Breathe into the twist — this is recovery, not performance.",cs:true},
+    {name:"Supine Knee Hug",dur:60,tip:"Both knees to chest, rock gently. Massages the lower back.",cs:true},
+    {name:"Legs Up Wall",dur:120,tip:"Finish every session here. Flushes lactic acid, calms the nervous system.",cs:true},
+  ]
+};
+
+const MP={
+  monday:{label:"Monday – High Protein",meals:[
+    {meal:"Breakfast",name:"Power Egg Bowl",desc:"3 scrambled eggs, 1/2 cup black beans, salsa, 1/2 avocado on the side",cals:420,protein:28},
+    {meal:"Snack",name:"Greek Yogurt + Berries",desc:"1 cup full-fat Greek yogurt, handful blueberries, drizzle honey",cals:210,protein:18},
+    {meal:"Lunch",name:"Ground Turkey Rice Bowl",desc:"4oz ground turkey, 1 cup brown rice, roasted broccoli, soy sauce",cals:520,protein:38},
+    {meal:"Snack",name:"Apple + Almond Butter",desc:"1 medium apple, 2 tbsp natural almond butter",cals:230,protein:6},
+    {meal:"Dinner",name:"Baked Salmon + Sweet Potato",desc:"5oz salmon, 1 medium sweet potato, steamed green beans",cals:490,protein:36},
+  ]},
+  tuesday:{label:"Tuesday – Anti-Inflammatory",meals:[
+    {meal:"Breakfast",name:"Turmeric Oatmeal",desc:"1 cup oats, turmeric, cinnamon, banana slices, walnuts",cals:380,protein:12},
+    {meal:"Snack",name:"Hard Boiled Eggs + Fruit",desc:"2 hard boiled eggs, orange slices",cals:175,protein:13},
+    {meal:"Lunch",name:"Big Anti-Inflammatory Salad",desc:"Spinach, salmon or chicken, avocado, cherry tomatoes, olive oil and lemon",cals:480,protein:32},
+    {meal:"Snack",name:"Handful Mixed Nuts",desc:"1/4 cup almonds, walnuts, cashews",cals:200,protein:6},
+    {meal:"Dinner",name:"Chicken Stir Fry",desc:"4oz chicken breast, mixed veggies, olive oil, garlic, served over rice",cals:500,protein:38},
+  ]},
+  wednesday:{label:"Wednesday – Glute Day Fuel",meals:[
+    {meal:"Breakfast",name:"Protein Smoothie",desc:"1 scoop protein powder, banana, 1 cup spinach, almond milk, peanut butter",cals:400,protein:30},
+    {meal:"Pre-Workout",name:"Banana + Peanut Butter",desc:"1 banana, 1 tbsp natural peanut butter — eat 30-45 min before training",cals:220,protein:5},
+    {meal:"Lunch",name:"Turkey & Avocado Wrap",desc:"Whole wheat wrap, 4oz turkey, avocado, lettuce, tomato, mustard",cals:490,protein:34},
+    {meal:"Post-Workout",name:"Protein + Rice Cakes",desc:"1 scoop chocolate protein in water, 2 rice cakes with banana",cals:280,protein:25},
+    {meal:"Dinner",name:"Lean Beef Taco Bowl",desc:"4oz lean ground beef, black beans, corn, salsa, 1/2 avocado, brown rice",cals:560,protein:40},
+  ]},
+  thursday:{label:"Thursday – Low Carb",meals:[
+    {meal:"Breakfast",name:"Veggie Omelette",desc:"3 eggs, spinach, bell pepper, onion, feta cheese",cals:350,protein:26},
+    {meal:"Snack",name:"Celery + Almond Butter",desc:"4 celery stalks, 2 tbsp almond butter",cals:180,protein:6},
+    {meal:"Lunch",name:"Chicken and Veggie Bowl",desc:"5oz grilled chicken, roasted zucchini, bell peppers, cauliflower rice, olive oil",cals:420,protein:42},
+    {meal:"Snack",name:"String Cheese + Cucumber",desc:"2 string cheese sticks, sliced cucumber",cals:140,protein:12},
+    {meal:"Dinner",name:"Shrimp and Veggie Skillet",desc:"5oz shrimp, broccoli, mushrooms, garlic butter sauce, no grains",cals:380,protein:38},
+  ]},
+  friday:{label:"Friday – Recovery Nutrition",meals:[
+    {meal:"Breakfast",name:"Overnight Oats",desc:"1/2 cup oats, chia seeds, almond milk, honey, topped with berries",cals:360,protein:12},
+    {meal:"Snack",name:"Cottage Cheese + Pineapple",desc:"1/2 cup cottage cheese, 1/2 cup pineapple chunks",cals:175,protein:16},
+    {meal:"Lunch",name:"Tuna Salad Lettuce Wraps",desc:"1 can tuna, avocado mayo, celery, wrapped in romaine leaves",cals:340,protein:36},
+    {meal:"Snack",name:"Dark Chocolate + Almonds",desc:"1oz 70% dark chocolate, 15 almonds",cals:220,protein:5},
+    {meal:"Dinner",name:"Slow Cooker Chicken Soup",desc:"Chicken thighs, sweet potato, carrots, celery, broth — set it and forget it",cals:440,protein:36},
+  ]},
+  saturday:{label:"Saturday – Big Training Day",meals:[
+    {meal:"Breakfast",name:"Steak and Eggs",desc:"3oz flank steak, 2 eggs any style, 1/2 cup roasted potatoes",cals:520,protein:42},
+    {meal:"Pre-Workout",name:"Fruit and Honey Toast",desc:"1 slice whole grain toast, 1 tsp honey, banana — 45 min before training",cals:210,protein:5},
+    {meal:"Post-Workout",name:"Protein Shake + Fruit",desc:"1.5 scoops protein, 1 cup milk, 1 cup berries — within 45 min",cals:310,protein:35},
+    {meal:"Lunch",name:"Loaded Chicken Burrito Bowl",desc:"5oz chicken, brown rice, black beans, corn, guac, pico de gallo",cals:580,protein:44},
+    {meal:"Dinner",name:"Pan-Seared Salmon + Veggies",desc:"6oz salmon, asparagus, roasted cherry tomatoes, lemon butter",cals:510,protein:42},
+  ]},
+  sunday:{label:"Sunday – Meal Prep Day",meals:[
+    {meal:"Breakfast",name:"Pancakes + Turkey Bacon",desc:"3 protein pancakes (protein powder + banana + egg), 3 strips turkey bacon",cals:420,protein:32},
+    {meal:"Snack",name:"Smoothie Bowl",desc:"Frozen acai, almond milk, banana, topped with granola and berries",cals:380,protein:10},
+    {meal:"Lunch",name:"Grilled Chicken Salad",desc:"5oz grilled chicken, mixed greens, cucumber, tomato, olive oil and balsamic",cals:380,protein:38},
+    {meal:"Snack",name:"Rice Cakes + Peanut Butter",desc:"2 rice cakes, 1.5 tbsp natural peanut butter",cals:200,protein:7},
+    {meal:"Dinner",name:"Sunday Pot Roast",desc:"Lean chuck roast, carrots, potatoes, onions — slow cooked all day",cals:540,protein:44},
+  ]},
+};
+
+const EL=[
+  {name:"Glute Bridge",cat:"Glutes",cs:true},{name:"Hip Thrust",cat:"Glutes",cs:false},
+  {name:"Donkey Kicks",cat:"Glutes",cs:true},{name:"Fire Hydrants",cat:"Glutes",cs:true},
+  {name:"Sumo Squat",cat:"Glutes",cs:false},{name:"Frog Pumps",cat:"Glutes",cs:true},
+  {name:"Curtsy Lunge",cat:"Glutes",cs:false},{name:"Clamshells",cat:"Glutes",cs:true},
+  {name:"Bodyweight Squat",cat:"Legs",cs:false},{name:"Reverse Lunge",cat:"Legs",cs:false},
+  {name:"Wall Sit",cat:"Legs",cs:true},{name:"Calf Raise",cat:"Legs",cs:true},
+  {name:"Side Lunge",cat:"Legs",cs:false},{name:"Step Up",cat:"Legs",cs:false},
+  {name:"Romanian Deadlift",cat:"Legs",cs:false},{name:"Bicep Curl",cat:"Arms",cs:true},
+  {name:"Tricep Dip",cat:"Arms",cs:false},{name:"Overhead Press",cat:"Arms",cs:false},
+  {name:"Lateral Raise",cat:"Arms",cs:true},{name:"Hammer Curl",cat:"Arms",cs:true},
+  {name:"Tricep Kickback",cat:"Arms",cs:false},{name:"Push-Up (knees)",cat:"Arms",cs:false},
+  {name:"Superman Hold",cat:"Back",cs:true},{name:"Bird-Dog",cat:"Back",cs:true},
+  {name:"Bent-Over Row",cat:"Back",cs:false},{name:"Wall Angel",cat:"Back",cs:true},
+  {name:"Towel Row",cat:"Back",cs:true},{name:"Reverse Fly",cat:"Back",cs:false},
+  {name:"Plank (knees)",cat:"Core",cs:false},{name:"Dead Bug",cat:"Core",cs:true},
+  {name:"Heel Slides",cat:"Core",cs:true},{name:"Side Plank (knees)",cat:"Core",cs:true},
+  {name:"Diaphragmatic Breathing",cat:"Core",cs:true},{name:"Kegels",cat:"Core",cs:true},
+  {name:"Child's Pose",cat:"Flex",cs:true},{name:"Hip Flexor Stretch",cat:"Flex",cs:true},
+  {name:"Figure-4 Stretch",cat:"Flex",cs:true},{name:"Cat-Cow",cat:"Flex",cs:true},
+  {name:"Butterfly Stretch",cat:"Flex",cs:true},
+];
+
+const CC={"Glutes":"#C97B5A","Legs":"#5EC97B","Arms":"#5EADC9","Back":"#E8B84B","Core":"#E85E5E","Flex":"#C95EA7"};
+
+const WO={
+  glutes:{label:"Glutes",icon:"🍑",color:"#C97B5A",subtitle:"Lift, grow & define your glutes",days:[
+    {day:"Day 1 – Activation",focus:"Wake up lazy glutes & build the foundation",exercises:[
+      {name:"Glute Bridge",sets:"3",reps:"15",rest:45,tip:"Squeeze hard at the top for 2 seconds. Feet hip-width, drive through your heels.",cs:true},
+      {name:"Clamshells",sets:"3",reps:"20 each side",rest:30,tip:"Keep hips stacked. Use a resistance band for extra burn.",cs:true},
+      {name:"Donkey Kicks",sets:"3",reps:"15 each leg",rest:30,tip:"Back flat, don't swing the leg. Squeeze the glute at the top.",cs:true},
+      {name:"Fire Hydrants",sets:"3",reps:"15 each leg",rest:30,tip:"Engage your core gently. Move slowly and with control.",cs:true},
+      {name:"Standing Kickbacks",sets:"3",reps:"20 each leg",rest:30,tip:"Hold a wall for balance. Lean slightly forward and kick back — not up.",cs:true},
+    ]},
+    {day:"Day 2 – Strength",focus:"Build muscle and lift the seat",exercises:[
+      {name:"Sumo Squat",sets:"4",reps:"12",rest:60,tip:"Wide stance, toes out 45 degrees. Sit low and drive through your heels.",cs:false},
+      {name:"Romanian Deadlift",sets:"3",reps:"12",rest:60,tip:"Hinge at hips, push them back, feel the hamstring stretch.",cs:false},
+      {name:"Single-Leg Glute Bridge",sets:"3",reps:"12 each",rest:45,tip:"One foot planted, one extended. Secret weapon for a lifted backside.",cs:false},
+      {name:"Curtsy Lunge",sets:"3",reps:"10 each",rest:45,tip:"Step back and behind your standing leg. Amazing for shaping the outer glute.",cs:false},
+      {name:"Hip Thrust (off couch)",sets:"4",reps:"15",rest:60,tip:"Upper back on couch edge, feet flat. Your number 1 glute builder. Drive those hips UP!",cs:false},
+    ]},
+    {day:"Day 3 – Burn & Define",focus:"High rep burnout for definition",exercises:[
+      {name:"Pulse Squats",sets:"3",reps:"30 pulses",rest:30,tip:"Stay low, small pulses. You'll feel this burn immediately.",cs:false},
+      {name:"Glute Bridge Hold",sets:"3",reps:"Hold 45s",rest:30,tip:"Bridge up and HOLD. Squeeze everything.",cs:true},
+      {name:"Lateral Band Walk",sets:"3",reps:"15 each way",rest:30,tip:"Use a resistance band or tie a towel. Keep knees bent, stay low.",cs:true},
+      {name:"Squat to Kickback",sets:"3",reps:"12 each leg",rest:45,tip:"Squat, then stand and kick one leg back. Alternating.",cs:false},
+      {name:"Frog Pumps",sets:"3",reps:"30",rest:30,tip:"On back, feet together, knees out like a frog. Pump hips up.",cs:true},
+    ]},
+    {day:"Day 4 – Power",focus:"Explosive glute strength",exercises:[
+      {name:"Jump Squats",sets:"3",reps:"10",rest:60,tip:"Land softly with knees bent. If sensitive, do fast squats instead.",cs:false},
+      {name:"Bulgarian Split Squat",sets:"3",reps:"10 each",rest:60,tip:"Rear foot on chair, front foot forward. Lower your back knee toward the floor.",cs:false},
+      {name:"Hip Thrust + 3s Hold",sets:"4",reps:"12",rest:60,tip:"Hold at the top for 3 full seconds. This is what builds shape.",cs:false},
+      {name:"Lateral Lunge",sets:"3",reps:"10 each",rest:45,tip:"Step wide, sit into that hip, push back to center.",cs:false},
+      {name:"Glute March (lying)",sets:"3",reps:"20 total",rest:30,tip:"Bridge up and alternate lifting each foot. Slow and controlled.",cs:true},
+    ]},
+    {day:"Day 5 – Shape & Lift",focus:"Target lower glutes and outer shelf",exercises:[
+      {name:"Sumo Deadlift (water jugs)",sets:"4",reps:"12",rest:60,tip:"Wide stance, grip the jugs and hinge. Squeeze glutes at the top.",cs:false},
+      {name:"Band Kickback",sets:"3",reps:"15 each",rest:45,tip:"Attach band low to door. Kick straight back.",cs:true},
+      {name:"Squat + Pulse Combo",sets:"3",reps:"10 squats + 20 pulses",rest:60,tip:"Full squats first, then drop and pulse.",cs:false},
+      {name:"Side-Lying Hip Abduction",sets:"3",reps:"20 each",rest:30,tip:"Lie on your side, lift top leg slowly. Builds the outer glute shelf.",cs:true},
+      {name:"Kneeling Squat",sets:"3",reps:"15",rest:45,tip:"Kneel on a mat, sit back toward heels, then drive hips up.",cs:true},
+    ]},
+    {day:"Day 6 – Full Circuit",focus:"Hit all three glute heads in one session",exercises:[
+      {name:"Warm-Up Glute Bridge",sets:"2",reps:"20",rest:30,tip:"Slow reps to get blood flowing.",cs:true},
+      {name:"Hip Thrust",sets:"4",reps:"15",rest:45,tip:"Full range of motion. Drive hard at the top.",cs:false},
+      {name:"Donkey Kick + Hydrant Combo",sets:"3",reps:"10+10 each side",rest:45,tip:"Kick back 10 reps, then hydrant 10 reps same leg before switching.",cs:true},
+      {name:"Curtsy + Reverse Lunge Combo",sets:"3",reps:"8 each",rest:60,tip:"Curtsy lunge then reverse lunge on same leg.",cs:false},
+      {name:"Frog Pump Finisher",sets:"1",reps:"50",rest:0,tip:"End the session with 50 frog pumps. Non-stop.",cs:true},
+    ]},
+    {day:"Day 7 – Active Recovery",focus:"Light movement to aid muscle growth",exercises:[
+      {name:"Slow Glute Bridge",sets:"2",reps:"10 slow",rest:60,tip:"3 seconds up, hold 2, 3 seconds down.",cs:true},
+      {name:"Pigeon Pose (on back)",sets:"2",reps:"Hold 60s each",rest:0,tip:"Cross ankle over knee, pull toward chest.",cs:true},
+      {name:"Figure-4 Stretch",sets:"2",reps:"Hold 45s each",rest:0,tip:"Opens the glutes and hips.",cs:true},
+      {name:"Child's Pose",sets:"1",reps:"Hold 90s",rest:0,tip:"Arms forward, knees wide. Let everything relax.",cs:true},
+      {name:"Hip Flexor Stretch",sets:"2",reps:"Hold 45s each",rest:0,tip:"Lunge with back knee down. Lean in gently.",cs:true},
+    ]},
+  ]},
+  arms:{label:"Arms",icon:"💪",color:"#5EADC9",subtitle:"Tone, tighten and strengthen your arms",days:[
+    {day:"Day 1 – Push Strength",focus:"Chest, shoulders and triceps",exercises:[
+      {name:"Wall Push-Up",sets:"3",reps:"15",rest:45,tip:"Lean into the wall, hands shoulder-width. Build up to floor push-ups.",cs:true},
+      {name:"Knee Push-Up",sets:"3",reps:"10",rest:45,tip:"Core braced gently. Lower chest to floor slowly.",cs:false},
+      {name:"Tricep Dip (on chair)",sets:"3",reps:"12",rest:45,tip:"Hands on chair edge behind you, bend elbows to 90 degrees.",cs:false},
+      {name:"Shoulder Tap (from knees)",sets:"3",reps:"10 each",rest:45,tip:"Modified plank from knees. Tap opposite shoulder.",cs:false},
+      {name:"Overhead Press (water bottles)",sets:"3",reps:"12",rest:45,tip:"Press straight up overhead. Slow lowering builds more strength.",cs:false},
+    ]},
+    {day:"Day 2 – Pull and Biceps",focus:"Biceps and upper back",exercises:[
+      {name:"Bicep Curl",sets:"3",reps:"15",rest:45,tip:"Elbows pinned to sides. Curl slow up, slow down. No swinging!",cs:true},
+      {name:"Bent-Over Row",sets:"3",reps:"12",rest:45,tip:"Hinge forward, pull elbows back. Squeezes between shoulder blades.",cs:false},
+      {name:"Reverse Fly",sets:"3",reps:"12",rest:45,tip:"Bent over, arms out to sides. Tones upper back and posture muscles.",cs:false},
+      {name:"Towel Row (door handle)",sets:"3",reps:"12",rest:45,tip:"Loop towel around a door handle. Lean back and pull.",cs:true},
+      {name:"Isometric Bicep Hold",sets:"3",reps:"Hold 30s",rest:30,tip:"Hold arms at 90 degrees with bottles. Shakes? Good.",cs:true},
+    ]},
+    {day:"Day 3 – Tricep Focus",focus:"Tighten the back of the arms",exercises:[
+      {name:"Tricep Kickback",sets:"3",reps:"15",rest:45,tip:"Hinge forward, arms back, extend fully.",cs:false},
+      {name:"Overhead Tricep Extension",sets:"3",reps:"12",rest:45,tip:"Both hands on one bottle overhead. Lower behind head, press up.",cs:true},
+      {name:"Diamond Push-Up (knees)",sets:"3",reps:"8",rest:60,tip:"Hands form a diamond shape under your chest.",cs:false},
+      {name:"Chair Dip (slow)",sets:"3",reps:"10",rest:45,tip:"Take 4 seconds to lower down. Slow negatives equal serious toning.",cs:false},
+      {name:"Tricep Pulse",sets:"3",reps:"30 pulses",rest:30,tip:"Arms back behind you at waist height, small pulses upward.",cs:true},
+    ]},
+    {day:"Day 4 – Shoulder Day",focus:"Shape and define shoulders",exercises:[
+      {name:"Lateral Raise",sets:"3",reps:"15",rest:45,tip:"Slight bend in elbows, raise to shoulder height. Control the lowering.",cs:true},
+      {name:"Front Raise",sets:"3",reps:"12",rest:45,tip:"Arms in front, raise to shoulder height alternating.",cs:true},
+      {name:"Arnold Press",sets:"3",reps:"10",rest:60,tip:"Start with bottles at chest, rotate and press overhead.",cs:false},
+      {name:"Upright Row",sets:"3",reps:"12",rest:45,tip:"Pull jugs up along your body to chin height, elbows leading out.",cs:false},
+      {name:"Shoulder Circle Burnout",sets:"2",reps:"30s each direction",rest:30,tip:"Small circles with arms extended. Forward then backward.",cs:true},
+    ]},
+    {day:"Day 5 – Bicep Power",focus:"Build bigger, stronger biceps",exercises:[
+      {name:"Hammer Curl",sets:"4",reps:"12",rest:45,tip:"Thumbs up position. Targets the outer bicep and forearm.",cs:true},
+      {name:"Concentration Curl",sets:"3",reps:"12 each",rest:45,tip:"Elbow braced on inner thigh, curl up fully.",cs:true},
+      {name:"21s Curl",sets:"3",reps:"21 (7+7+7)",rest:60,tip:"7 reps lower half, 7 upper half, 7 full reps.",cs:false},
+      {name:"Reverse Curl",sets:"3",reps:"12",rest:45,tip:"Overhand grip on bottles. Works the brachialis for fuller arms.",cs:true},
+      {name:"Curl Hold",sets:"2",reps:"Hold 45s",rest:30,tip:"Hold both arms at 90 degrees with weight.",cs:true},
+    ]},
+    {day:"Day 6 – Full Arm Circuit",focus:"Biceps, triceps and shoulders",exercises:[
+      {name:"Push-Up",sets:"3",reps:"10",rest:45,tip:"Full push-up or knees. Your call. Own it.",cs:false},
+      {name:"Curl to Press",sets:"3",reps:"12",rest:45,tip:"Curl the bottles up then press overhead.",cs:false},
+      {name:"Tricep Dip to Lateral Raise",sets:"3",reps:"10+10",rest:60,tip:"10 tricep dips then immediately 10 lateral raises.",cs:false},
+      {name:"Bent-Over Row",sets:"3",reps:"12",rest:45,tip:"Pull those elbows back, squeeze between shoulder blades.",cs:false},
+      {name:"Arm Burnout Circuit",sets:"1",reps:"15+15+15",rest:0,tip:"15 curls + 15 extensions + 15 raises. No rest. Finish strong!",cs:true},
+    ]},
+    {day:"Day 7 – Stretch and Recover",focus:"Restore muscles and prevent soreness",exercises:[
+      {name:"Cross-Body Shoulder Stretch",sets:"2",reps:"Hold 30s each",rest:0,tip:"Pull one arm across your chest. Hold, breathe, switch.",cs:true},
+      {name:"Tricep Overhead Stretch",sets:"2",reps:"Hold 30s each",rest:0,tip:"Reach one arm behind your head, press elbow gently.",cs:true},
+      {name:"Doorway Chest Stretch",sets:"2",reps:"Hold 45s",rest:0,tip:"Arms at 90 degrees on doorframe, lean forward gently.",cs:true},
+      {name:"Wrist Flexor Stretch",sets:"2",reps:"Hold 30s each",rest:0,tip:"Arm extended, fingers pointing down, use other hand to gently pull back.",cs:true},
+      {name:"Child's Pose w/ Side Reach",sets:"2",reps:"Hold 30s each side",rest:0,tip:"Child's pose, walk hands to one side.",cs:true},
+    ]},
+  ]},
+  legs:{label:"Legs",icon:"🦵",color:"#5EC97B",subtitle:"Strong, sculpted legs from floor to hip",days:[
+    {day:"Day 1 – Quads and Hamstrings",focus:"Full leg development",exercises:[
+      {name:"Bodyweight Squat",sets:"4",reps:"15",rest:45,tip:"Sit back like you're going to a chair. Knees track over toes.",cs:false},
+      {name:"Reverse Lunge",sets:"3",reps:"12 each leg",rest:45,tip:"Step back, lower down. Safer than forward lunge.",cs:false},
+      {name:"Wall Sit",sets:"3",reps:"Hold 45s",rest:30,tip:"Back flat on wall, thighs parallel to floor.",cs:true},
+      {name:"Step Up",sets:"3",reps:"15 each leg",rest:45,tip:"Drive through the heel of the stepping foot, not the toe.",cs:false},
+      {name:"Hamstring Curl (towel)",sets:"3",reps:"15",rest:45,tip:"Face down, towel looped on feet anchored. Curl heels to butt.",cs:true},
+    ]},
+    {day:"Day 2 – Calves and Inner Thighs",focus:"Sculpted lower legs and inner thighs",exercises:[
+      {name:"Calf Raise (stair edge)",sets:"3",reps:"20",rest:30,tip:"Full range — dip low, push high.",cs:true},
+      {name:"Sumo Squat Pulse",sets:"3",reps:"20 pulses",rest:30,tip:"Wide stance, stay LOW for pulses.",cs:false},
+      {name:"Pillow Inner Thigh Squeeze",sets:"3",reps:"15",rest:30,tip:"On back, pillow between knees, squeeze and hold 2s.",cs:true},
+      {name:"Side Lunge",sets:"3",reps:"10 each",rest:45,tip:"Step wide to one side, sit into that hip.",cs:false},
+      {name:"Single-Leg Calf Raise",sets:"3",reps:"15 each",rest:30,tip:"One foot up, balance and raise.",cs:true},
+    ]},
+    {day:"Day 3 – Power Legs",focus:"Build explosive lower body strength",exercises:[
+      {name:"Jump Squat",sets:"4",reps:"10",rest:60,tip:"Explode up, land soft. If sensitive, do fast squats.",cs:false},
+      {name:"Split Squat",sets:"3",reps:"12 each",rest:60,tip:"Front foot forward, back foot back. Lower straight down.",cs:false},
+      {name:"Squat Hold + Jump Out",sets:"3",reps:"10",rest:60,tip:"Hold the squat 2 seconds then jump feet out and in.",cs:false},
+      {name:"Stair Sprint",sets:"4",reps:"Up and down",rest:60,tip:"If you have stairs — USE THEM. Best leg cardio at home.",cs:false},
+      {name:"Lying Hamstring Stretch",sets:"2",reps:"Hold 45s each",rest:0,tip:"Cool down. Pull one leg toward you with a towel.",cs:true},
+    ]},
+    {day:"Day 4 – Quad Isolation",focus:"Burn out the front of the thighs",exercises:[
+      {name:"Narrow Squat",sets:"4",reps:"15",rest:45,tip:"Feet together, squat down. More emphasis on the quads.",cs:false},
+      {name:"Wall Sit + Calf Raise",sets:"3",reps:"15 raises",rest:45,tip:"Hold the wall sit and do calf raises. Double burn.",cs:true},
+      {name:"Lunge to Knee Drive",sets:"3",reps:"10 each",rest:45,tip:"Reverse lunge, then drive that knee forward and up.",cs:false},
+      {name:"Sissy Squat (assisted)",sets:"3",reps:"10",rest:60,tip:"Hold a wall, lean back and lower on your toes.",cs:false},
+      {name:"Step Down (single leg)",sets:"3",reps:"12 each",rest:45,tip:"Stand on stair edge, lower other foot down slowly.",cs:false},
+    ]},
+    {day:"Day 5 – Hamstrings",focus:"Develop the back of the leg",exercises:[
+      {name:"Romanian Deadlift",sets:"4",reps:"15",rest:60,tip:"Push hips back, slight knee bend. Feel the hamstring stretch deeply.",cs:false},
+      {name:"Good Morning (bodyweight)",sets:"3",reps:"12",rest:60,tip:"Hands behind head, hinge forward at hips.",cs:false},
+      {name:"Single-Leg RDL",sets:"3",reps:"10 each",rest:60,tip:"Balancing on one leg, hinge forward.",cs:false},
+      {name:"Nordic Hamstring Curl",sets:"3",reps:"8",rest:60,tip:"Tuck feet under couch, slowly lower forward.",cs:false},
+      {name:"Seated Hamstring Stretch",sets:"2",reps:"Hold 60s each",rest:0,tip:"One leg extended, reach toward foot. Don't bounce.",cs:true},
+    ]},
+    {day:"Day 6 – Full Leg Blast",focus:"Every leg muscle in one session",exercises:[
+      {name:"Squat + Pulse + Jump",sets:"3",reps:"5+10+5",rest:60,tip:"5 full squats, 10 pulses at bottom, 5 jump squats.",cs:false},
+      {name:"Alternating Reverse Lunge",sets:"3",reps:"20 total",rest:45,tip:"Step back alternate legs. Keep moving with control.",cs:false},
+      {name:"Sumo Squat + Calf Raise",sets:"3",reps:"12+12",rest:60,tip:"Sumo squat then at the top raise on your toes.",cs:false},
+      {name:"Single-Leg Wall Sit",sets:"3",reps:"Hold 20s each",rest:30,tip:"Normal wall sit, lift one foot off floor.",cs:true},
+      {name:"Hip Flexor + Quad Stretch",sets:"2",reps:"Hold 45s each",rest:0,tip:"Face down, pull foot to glute.",cs:true},
+    ]},
+    {day:"Day 7 – Stretch and Restore",focus:"Full leg recovery",exercises:[
+      {name:"Quad Stretch (standing)",sets:"2",reps:"Hold 45s each",rest:0,tip:"Hold wall, pull heel to glute.",cs:true},
+      {name:"Seated Forward Fold",sets:"2",reps:"Hold 60s",rest:0,tip:"Legs extended, reach forward.",cs:true},
+      {name:"Figure-4 Hip Stretch",sets:"2",reps:"Hold 60s each",rest:0,tip:"On back, cross ankle over knee.",cs:true},
+      {name:"Calf Stretch (wall)",sets:"2",reps:"Hold 45s each",rest:0,tip:"Hands on wall, back foot flat. Lean in.",cs:true},
+      {name:"Butterfly + Forward Lean",sets:"1",reps:"Hold 90s",rest:0,tip:"Feet together, knees out. Fold forward.",cs:true},
+    ]},
+  ]},
+  flex:{label:"Flex",icon:"🧘",color:"#C95EA7",subtitle:"Move freely, recover faster, feel amazing",days:[
+    {day:"Day 1 – Morning Flow",focus:"Wake up your body gently",exercises:[
+      {name:"Cat-Cow Stretch",sets:"1",reps:"10 slow breaths",rest:0,tip:"On all fours. Arch up (cat), drop belly (cow). Amazing for post c-section lower back.",cs:true},
+      {name:"Child's Pose",sets:"1",reps:"Hold 60s",rest:0,tip:"Knees wide, arms stretched forward, forehead down.",cs:true},
+      {name:"Hip Flexor Stretch",sets:"2",reps:"Hold 30s each",rest:0,tip:"Kneeling lunge. Back knee down, lean forward gently.",cs:true},
+      {name:"Seated Hamstring Stretch",sets:"2",reps:"Hold 30s each",rest:0,tip:"Leg extended, reach toward foot. Don't bounce.",cs:true},
+      {name:"Lying Figure-4 Stretch",sets:"2",reps:"Hold 45s each",rest:0,tip:"On back, one ankle over opposite knee.",cs:true},
+    ]},
+    {day:"Day 2 – Evening Wind-Down",focus:"Deep release and recovery",exercises:[
+      {name:"Butterfly Stretch",sets:"1",reps:"Hold 60s",rest:0,tip:"Feet together, knees out. Gently press knees toward floor.",cs:true},
+      {name:"Pigeon Pose (modified)",sets:"2",reps:"Hold 45s each",rest:0,tip:"On back: cross ankle over knee and pull toward chest.",cs:true},
+      {name:"Chest Opener",sets:"1",reps:"Hold 60s",rest:0,tip:"Lie face up, arms out like a T. Let the chest fall open.",cs:true},
+      {name:"Spinal Twist",sets:"2",reps:"Hold 30s each",rest:0,tip:"On back, one knee crosses to opposite side.",cs:true},
+      {name:"Legs Up Wall",sets:"1",reps:"Hold 5 min",rest:0,tip:"Legs straight up a wall. Incredible for tired legs.",cs:true},
+    ]},
+    {day:"Day 3 – Hip Mobility",focus:"Open tight hips",exercises:[
+      {name:"90/90 Hip Stretch",sets:"2",reps:"Hold 60s each",rest:0,tip:"Sit with both legs at 90 degree angles. One of the best hip openers.",cs:true},
+      {name:"Deep Squat Hold",sets:"3",reps:"Hold 30s",rest:30,tip:"Feet wide, heels down, squat deep, elbows push knees out.",cs:false},
+      {name:"Lizard Pose",sets:"2",reps:"Hold 45s each",rest:0,tip:"Lunge with front foot outside your hand.",cs:false},
+      {name:"Hip Circle (all fours)",sets:"2",reps:"10 each direction",rest:0,tip:"On hands and knees, circle one knee out and around.",cs:true},
+      {name:"Supine Hip Flexor",sets:"2",reps:"Hold 45s each",rest:0,tip:"On back, one knee hugged to chest, other leg extended flat.",cs:true},
+    ]},
+    {day:"Day 4 – Spine and Back Mobility",focus:"Decompress and release the spine",exercises:[
+      {name:"Thoracic Rotation",sets:"2",reps:"10 each side",rest:0,tip:"On all fours, one hand behind head, rotate elbow toward ceiling.",cs:true},
+      {name:"Seated Spinal Twist",sets:"2",reps:"Hold 30s each",rest:0,tip:"One leg extended, other crossed over, twist toward raised knee.",cs:true},
+      {name:"Thread the Needle",sets:"2",reps:"Hold 30s each",rest:0,tip:"On all fours, slide one arm under body along floor.",cs:true},
+      {name:"Cobra Stretch",sets:"3",reps:"Hold 20s",rest:30,tip:"Face down, press up on hands, open the chest.",cs:false},
+      {name:"Knee Rock Side to Side",sets:"1",reps:"20 slow",rest:0,tip:"On back, knees bent, rock both knees side to side gently.",cs:true},
+    ]},
+    {day:"Day 5 – Full Body Stretch",focus:"Head to toe release",exercises:[
+      {name:"Neck Rolls",sets:"2",reps:"5 each direction",rest:0,tip:"Slow, gentle circles. Front and sides only.",cs:true},
+      {name:"Doorway Chest Stretch",sets:"2",reps:"Hold 45s",rest:0,tip:"Arms at 90 degrees on doorframe, lean forward.",cs:true},
+      {name:"Standing Quad Stretch",sets:"2",reps:"Hold 45s each",rest:0,tip:"Pull heel to glute, hold wall.",cs:true},
+      {name:"Seated Forward Fold",sets:"2",reps:"Hold 60s",rest:0,tip:"Legs extended, reach as far as you can.",cs:true},
+      {name:"Savasana",sets:"1",reps:"5 min",rest:0,tip:"Lie completely still. Let your body absorb the work.",cs:true},
+    ]},
+    {day:"Day 6 – Shoulder and Chest Opening",focus:"Undo the effects of carrying babies",exercises:[
+      {name:"Wall Angel",sets:"3",reps:"10 slow",rest:30,tip:"Stand against wall, arms in goalpost, slide up and down.",cs:true},
+      {name:"Shoulder Cross-Body Stretch",sets:"2",reps:"Hold 30s each",rest:0,tip:"Pull arm across chest. Breathe and hold.",cs:true},
+      {name:"Pec Stretch on Floor",sets:"2",reps:"Hold 60s",rest:0,tip:"On back, arms out in T. Let gravity pull chest open.",cs:true},
+      {name:"Lat Stretch (side bend)",sets:"2",reps:"Hold 30s each",rest:0,tip:"Arms overhead, lean to one side.",cs:true},
+      {name:"Child's Pose with Side Reach",sets:"2",reps:"Hold 45s each side",rest:0,tip:"From child's pose, walk hands to one side.",cs:true},
+    ]},
+    {day:"Day 7 – Restorative Flow",focus:"Slow, deep, healing movement",exercises:[
+      {name:"Legs Up Wall",sets:"1",reps:"Hold 5 min",rest:0,tip:"The ultimate recovery. Hips close to wall, legs up.",cs:true},
+      {name:"Supta Baddha Konasana",sets:"1",reps:"Hold 3 min",rest:0,tip:"On back, soles of feet together, knees fall open.",cs:true},
+      {name:"Supine Spinal Twist",sets:"2",reps:"Hold 60s each",rest:0,tip:"On back, hug one knee to chest then cross it over.",cs:true},
+      {name:"Relaxation Breathing",sets:"1",reps:"10 deep breaths",rest:0,tip:"4 counts in, hold 4, out 4. Let something relax each exhale.",cs:true},
+      {name:"Gratitude Pose (Savasana)",sets:"1",reps:"5 min",rest:0,tip:"You grew SIX humans. You're incredible. Lie here. Breathe. Be proud.",cs:true},
+    ]},
+  ]},
+  back:{label:"Back",icon:"🔱",color:"#E8B84B",subtitle:"Strong back, better posture, no more pain",days:[
+    {day:"Day 1 – Upper Back",focus:"Fix posture and build foundation",exercises:[
+      {name:"Superman Hold",sets:"3",reps:"Hold 10s x 10",rest:45,tip:"Face down, lift arms and legs simultaneously.",cs:true},
+      {name:"Reverse Snow Angel",sets:"3",reps:"12",rest:45,tip:"Face down, arms by sides. Move arms overhead like a snow angel.",cs:true},
+      {name:"Towel Row",sets:"3",reps:"12",rest:45,tip:"Loop towel on door handle, lean back, pull toward you.",cs:true},
+      {name:"Wall Angel",sets:"3",reps:"10",rest:30,tip:"Stand with back fully against wall. Slide arms up and down.",cs:true},
+      {name:"Prone Y-T-W",sets:"3",reps:"8 each shape",rest:45,tip:"Face down, move arms into Y, T, and W shapes lifting off floor.",cs:true},
+    ]},
+    {day:"Day 2 – Lower Back",focus:"Protect and rebuild your lower back",exercises:[
+      {name:"Bird-Dog",sets:"3",reps:"10 each side",rest:45,tip:"On all fours, extend opposite arm and leg.",cs:true},
+      {name:"Glute Bridge (back focus)",sets:"3",reps:"15",rest:45,tip:"Focus on engaging the lower back gently as you bridge.",cs:true},
+      {name:"Superman Pulse",sets:"3",reps:"20",rest:45,tip:"Face down, lift slightly and pulse up.",cs:true},
+      {name:"Dead Bug (modified)",sets:"3",reps:"8 each side",rest:45,tip:"On back, move opposite arm and leg slowly.",cs:true},
+      {name:"Hip Hinge",sets:"3",reps:"15",rest:45,tip:"Stand, push hips back with slight knee bend.",cs:false},
+    ]},
+    {day:"Day 3 – Mid Back and Lats",focus:"Width and strength through the middle",exercises:[
+      {name:"Bent-Over Row",sets:"4",reps:"12",rest:60,tip:"Hinge forward, pull elbows back toward hips.",cs:false},
+      {name:"Single-Arm Row",sets:"3",reps:"12 each",rest:45,tip:"One hand on chair for support, pull bottle up.",cs:false},
+      {name:"Band Pull-Apart",sets:"3",reps:"15",rest:30,tip:"Hold band at chest width, pull apart to your sides.",cs:true},
+      {name:"Renegade Row (knees)",sets:"3",reps:"8 each",rest:60,tip:"Push-up position from knees, row one bottle up at a time.",cs:false},
+      {name:"Straight-Arm Pulldown",sets:"3",reps:"15",rest:45,tip:"Band high on door, arms straight, pull down to hips.",cs:true},
+    ]},
+    {day:"Day 4 – Posture and Stability",focus:"Stand tall, move pain-free",exercises:[
+      {name:"Wall Posture Hold",sets:"3",reps:"Hold 60s",rest:30,tip:"Stand with heels, butt, shoulder blades and head all touching wall.",cs:true},
+      {name:"Scapular Squeeze",sets:"3",reps:"15 holds",rest:30,tip:"Squeeze shoulder blades together and hold 2 seconds.",cs:true},
+      {name:"Face Pull (band)",sets:"3",reps:"15",rest:45,tip:"Band at eye height, pull toward face with elbows high.",cs:true},
+      {name:"Seated Good Morning",sets:"3",reps:"12",rest:45,tip:"Sit on chair edge, hands behind head, hinge forward and return.",cs:true},
+      {name:"Thoracic Rotation (side-lying)",sets:"2",reps:"10 each",rest:30,tip:"On side, knees bent, top arm reaches back rotating.",cs:true},
+    ]},
+    {day:"Day 5 – Back Power",focus:"Build real back strength",exercises:[
+      {name:"Romanian Deadlift (heavy)",sets:"4",reps:"10",rest:60,tip:"Load up those water jugs. Hinge deep, feel the whole back work.",cs:false},
+      {name:"Inverted Row (under table)",sets:"3",reps:"10",rest:60,tip:"Lie under a sturdy table, grab the edge, pull chest up.",cs:false},
+      {name:"Band Deadlift Row",sets:"3",reps:"12",rest:60,tip:"Stand on band, hinge and row at the bottom.",cs:false},
+      {name:"Prone Back Extension",sets:"3",reps:"12",rest:45,tip:"Face down, arms by ears, lift chest off floor.",cs:true},
+      {name:"Hip Hinge to Shrug",sets:"3",reps:"12",rest:45,tip:"Hinge forward then as you stand, shrug shoulders up and back.",cs:false},
+    ]},
+    {day:"Day 6 – Full Back Circuit",focus:"Upper, mid and lower back",exercises:[
+      {name:"Superman x 3 Variations",sets:"3",reps:"10 each",rest:30,tip:"Arms forward (Y), arms out (T), arms back (W).",cs:true},
+      {name:"Row to Reverse Fly",sets:"3",reps:"12+12",rest:60,tip:"12 rows then 12 reverse flys. No rest between.",cs:false},
+      {name:"Bird-Dog + Hold",sets:"3",reps:"8 each + 5s hold",rest:45,tip:"Extend arm and leg, hold 5 full seconds.",cs:true},
+      {name:"Towel Row to Face Pull",sets:"3",reps:"12+15",rest:60,tip:"12 towel rows then immediately 15 face pulls.",cs:true},
+      {name:"Superman 30 Finisher",sets:"1",reps:"30 pulses",rest:0,tip:"Face down, arms forward, pulse up 30 times. Non-stop.",cs:true},
+    ]},
+    {day:"Day 7 – Back Stretch",focus:"Release tension, decompress",exercises:[
+      {name:"Child's Pose",sets:"2",reps:"Hold 90s",rest:0,tip:"Best back decompression stretch.",cs:true},
+      {name:"Cat-Cow",sets:"2",reps:"10 slow cycles",rest:0,tip:"Breathe into each position.",cs:true},
+      {name:"Seated Spinal Twist",sets:"2",reps:"Hold 45s each",rest:0,tip:"One leg extended, twist and breathe.",cs:true},
+      {name:"Thread the Needle",sets:"2",reps:"Hold 45s each",rest:0,tip:"On all fours, slide one arm under body.",cs:true},
+      {name:"Supine Knee Hug",sets:"1",reps:"Hold 2 min",rest:0,tip:"Both knees hugged to chest. Rock gently side to side.",cs:true},
+    ]},
+  ]},
+  core:{label:"Core",icon:"🔥",color:"#E85E5E",subtitle:"C-section safe core rebuild",days:[
+    {day:"Day 1 – Deep Core Activation",focus:"Rebuild your foundation safely",exercises:[
+      {name:"Diaphragmatic Breathing",sets:"3",reps:"10 deep breaths",rest:30,tip:"Belly rises on inhale, falls on exhale. Activates your deepest core muscle (TVA).",cs:true},
+      {name:"Kegels",sets:"3",reps:"Hold 10s x 10",rest:30,tip:"Squeeze and lift internally. Hold 10 seconds. Release fully.",cs:true},
+      {name:"Dead Bug (modified)",sets:"3",reps:"6 each side",rest:45,tip:"On back, extend opposite arm and leg SLOWLY. Low back stays flat.",cs:true},
+      {name:"Heel Slides",sets:"3",reps:"10 each leg",rest:30,tip:"On back, slowly slide one heel out straight, slide back.",cs:true},
+      {name:"Supine Leg Lift (bent knee)",sets:"3",reps:"10 each",rest:30,tip:"On back, bend one knee and lift foot slightly. Keep low back flat.",cs:true},
+    ]},
+    {day:"Day 2 – Stability Core",focus:"Train your core to stabilize",exercises:[
+      {name:"Modified Plank (knees)",sets:"3",reps:"Hold 30s",rest:45,tip:"Knees down, body straight. Don't sag or pike.",cs:true},
+      {name:"Bird-Dog",sets:"3",reps:"10 each side",rest:45,tip:"Extend opposite arm and leg, hold 2 seconds.",cs:true},
+      {name:"Glute Bridge + Core Focus",sets:"3",reps:"12",rest:45,tip:"As you bridge, engage deep core. Don't let ribs flare out.",cs:true},
+      {name:"Side-Lying Leg Lift",sets:"3",reps:"15 each",rest:30,tip:"On your side, lift top leg with control.",cs:true},
+      {name:"Seated Ab Squeeze",sets:"3",reps:"Hold 10s x 10",rest:30,tip:"Sit tall, pull belly button to spine and hold.",cs:true},
+    ]},
+    {day:"Day 3 – Oblique Strength",focus:"Build the sides of your core",exercises:[
+      {name:"Side Plank (knee down)",sets:"3",reps:"Hold 20s each",rest:45,tip:"Bottom knee down, body in line. Don't let hip sag.",cs:true},
+      {name:"Standing Side Crunch",sets:"3",reps:"15 each",rest:30,tip:"Hands behind head, bring elbow to same-side knee.",cs:true},
+      {name:"Slow Bicycle",sets:"3",reps:"10 each side",rest:45,tip:"On back, very slow bicycles. No pulling on neck.",cs:false},
+      {name:"Woodchop",sets:"3",reps:"12 each",rest:45,tip:"Rotate from high to low diagonally. Rotational core strength.",cs:false},
+      {name:"Pallof Press",sets:"3",reps:"12 each side",rest:45,tip:"Band at chest height from door, press hands out resisting rotation.",cs:true},
+    ]},
+    {day:"Day 4 – Anti-Crunch Core",focus:"Strong core — zero crunches",exercises:[
+      {name:"Plank",sets:"3",reps:"Hold 30-45s",rest:45,tip:"Your entire core fires in a plank. Squeeze glutes, pull belly in.",cs:false},
+      {name:"Hollow Body Hold",sets:"3",reps:"Hold 20s",rest:45,tip:"On back, arms overhead, knees bent to chest, press low back down.",cs:true},
+      {name:"Dead Bug (full)",sets:"3",reps:"8 each side",rest:45,tip:"Extend arm and opposite leg fully. Back flat the entire time.",cs:true},
+      {name:"Bear Crawl Hold",sets:"3",reps:"Hold 30s",rest:45,tip:"On all fours with knees hovering 1 inch off floor.",cs:true},
+      {name:"Glute Bridge Core March",sets:"3",reps:"10 each leg",rest:45,tip:"Bridge up, then alternate lifting knees. Pelvis stays level.",cs:true},
+    ]},
+    {day:"Day 5 – Core Endurance",focus:"Train your core to last all day",exercises:[
+      {name:"Plank Progression",sets:"3",reps:"30s / 45s / 60s",rest:60,tip:"Each set hold longer. Builds the endurance your back needs.",cs:false},
+      {name:"Side Plank + Hip Dip",sets:"3",reps:"10 dips each",rest:45,tip:"In side plank, dip hip to floor and back up.",cs:false},
+      {name:"Standing Core Bracing",sets:"5",reps:"Hold 20s",rest:30,tip:"Pull belly in and brace. Real-life core strength.",cs:true},
+      {name:"Seated Boat Hold",sets:"3",reps:"Hold 20s",rest:45,tip:"Sit back slightly, arms forward. Breathe and hold.",cs:false},
+      {name:"Core and Breathe",sets:"3",reps:"10 breath cycles",rest:30,tip:"Brace core firmly, breathe into ribcage.",cs:true},
+    ]},
+    {day:"Day 6 – Full Core Circuit",focus:"All core muscles in one session",exercises:[
+      {name:"Diaphragm Breathing Warm-Up",sets:"1",reps:"10 breaths",rest:0,tip:"Always activate the deepest core first.",cs:true},
+      {name:"Dead Bug x Bird-Dog Circuit",sets:"3",reps:"8 each x both",rest:60,tip:"8 dead bugs then immediately 8 bird-dogs each side.",cs:true},
+      {name:"Plank to Side Plank",sets:"3",reps:"5 rotations each",rest:45,tip:"Plank, rotate to side plank, back to plank, rotate other side.",cs:false},
+      {name:"Woodchop Circuit",sets:"3",reps:"12 each direction",rest:45,tip:"High to low, then low to high.",cs:false},
+      {name:"60s Plank Finisher",sets:"1",reps:"Hold 60s",rest:0,tip:"End every core session in a plank. Every. Single. Time.",cs:false},
+    ]},
+    {day:"Day 7 – Core Restore",focus:"Gentle recovery",exercises:[
+      {name:"Diaphragmatic Breathing",sets:"3",reps:"10 slow breaths",rest:30,tip:"Recovery starts here.",cs:true},
+      {name:"Pelvic Floor Release",sets:"3",reps:"5 slow releases",rest:30,tip:"Contract gently then fully RELEASE. The release is vital.",cs:true},
+      {name:"Supine Knee Hug",sets:"2",reps:"Hold 60s",rest:0,tip:"Both knees to chest. Rock gently.",cs:true},
+      {name:"Child's Pose",sets:"2",reps:"Hold 90s",rest:0,tip:"Arms forward. Decompresses the abdominal area.",cs:true},
+      {name:"Restorative Breathing",sets:"1",reps:"5 min",rest:0,tip:"Lie on your side, knees bent. Let your body rest and rebuild.",cs:true},
+    ]},
+  ]},
+};
+
+const WK=[
+  {d:"Mon",w:"Glutes + Core"},{d:"Tue",w:"Arms + Back"},
+  {d:"Wed",w:"Flex + Core"},{d:"Thu",w:"Legs + Back"},
+  {d:"Fri",w:"Glutes + Arms"},{d:"Sat",w:"Legs + Back"},
+  {d:"Sun",w:"Flex + Rest"},
+];
+
+function TimerTab(){
+  const [secs,setSecs]=useState(0);
+  const [run,setRun]=useState(false);
+  const [rt,setRt]=useState(45);
+  const [ra,setRa]=useState(false);
+  const [rr,setRr]=useState(0);
+  const iR=useRef(null);const rR=useRef(null);
+  useEffect(()=>{
+    if(run){iR.current=setInterval(()=>setSecs(s=>s+1),1000);}
+    else clearInterval(iR.current);
+    return()=>clearInterval(iR.current);
+  },[run]);
+  useEffect(()=>{
+    if(ra&&rr>0){rR.current=setInterval(()=>setRr(r=>{if(r<=1){clearInterval(rR.current);setRa(false);return 0;}return r-1;}),1000);}
+    return()=>clearInterval(rR.current);
+  },[ra]);
+  const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  return(
+    <div style={{padding:"16px 16px 0"}}>
+      <div style={{background:CA,border:"1px solid #2A2A38",borderRadius:16,padding:16,marginBottom:12}}>
+        <div style={{fontSize:11,color:AC,fontWeight:700,letterSpacing:2,textTransform:"uppercase",marginBottom:12}}>Stopwatch</div>
+        <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}>
+          <div style={{fontSize:40,fontWeight:800,color:run?TX:MU,letterSpacing:-1,minWidth:100}}>{fmt(secs)}</div>
+          <div style={{display:"flex",gap:8,flex:1}}>
+            <button onClick={()=>setRun(r=>!r)} style={{flex:1,padding:10,borderRadius:10,border:"none",background:run?"#E85E5E":"#5EC97B",color:"#fff",fontWeight:800,fontSize:13,cursor:"pointer"}}>{run?"Pause":"Start"}</button>
+            <button onClick={()=>{setRun(false);setSecs(0);}} style={{padding:"10px 14px",borderRadius:10,border:"1px solid #2A2A38",background:"transparent",color:MU,fontSize:13,cursor:"pointer"}}>Reset</button>
+          </div>
+        </div>
+        <div style={{borderTop:"1px solid #2A2A38",paddingTop:12}}>
+          <div style={{fontSize:11,color:MU,marginBottom:8,fontWeight:600}}>REST TIMER</div>
+          <div style={{display:"flex",gap:8,marginBottom:10,flexWrap:"wrap"}}>
+            {[20,30,45,60,90].map(t=>(
+              <button key={t} onClick={()=>setRt(t)} style={{padding:"5px 12px",borderRadius:8,border:`2px solid ${rt===t?"#5EADC9":"#2A2A38"}`,background:rt===t?"#5EADC922":"transparent",color:rt===t?"#5EADC9":MU,fontSize:12,fontWeight:700,cursor:"pointer"}}>{t}s</button>
+            ))}
+          </div>
+          {ra?(
+            <div>
+              <div style={{display:"flex",justifyContent:"space-between",marginBottom:6}}>
+                <span style={{fontWeight:700,color:"#5EADC9",fontSize:13}}>Resting...</span>
+                <span style={{fontWeight:800,fontSize:18,color:rr<=5?"#E85E5E":TX}}>{rr}s</span>
+              </div>
+              <div style={{background:"#2A2A38",borderRadius:6,height:8}}><div style={{width:`${(rr/rt)*100}%`,height:"100%",background:"linear-gradient(90deg,#5EADC9,#5EC97B)",borderRadius:6,transition:"width 1s linear"}}/></div>
+              <button onClick={()=>{setRa(false);clearInterval(rR.current);}} style={{marginTop:8,width:"100%",padding:8,borderRadius:8,border:"none",background:"#E85E5E22",color:"#E85E5E",fontSize:12,fontWeight:700,cursor:"pointer"}}>Skip Rest</button>
+            </div>
+          ):(
+            <button onClick={()=>{setRr(rt);setRa(true);}} style={{width:"100%",padding:10,borderRadius:10,border:"1px solid #5EADC960",background:"#5EADC918",color:"#5EADC9",fontWeight:700,fontSize:13,cursor:"pointer"}}>Start {rt}s Rest</button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProgressTab({totalDone}){
+  const [sessions,setSessions]=useState(()=>ls("ms_sessions",[]));
+  const [saved,setSaved]=useState(false);
+  const allTime=sessions.reduce((a,s)=>a+s.c,0);
+  const streak=(()=>{if(!sessions.length)return 0;let cnt=0;const t=new Date();t.setHours(0,0,0,0);for(let i=0;i<sessions.length;i++){const d=new Date(sessions[i].ts);d.setHours(0,0,0,0);const diff=Math.round((t-d)/86400000);if(diff===i||diff===i+1)cnt++;else break;}return cnt;})();
+  const save=()=>{
+    const now=new Date();
+    const e={date:now.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}),time:now.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}),c:totalDone,ts:Date.now()};
+    const u=[e,...sessions].slice(0,20);lss("ms_sessions",u);setSessions(u);setSaved(true);setTimeout(()=>setSaved(false),2500);
+  };
+  return(
+    <div style={{padding:"16px 16px 0"}}>
+      <div style={{background:CA,border:"1px solid #2A2A38",borderRadius:16,padding:16,marginBottom:12}}>
+        <div style={{fontSize:11,color:"#C95EA7",fontWeight:700,letterSpacing:2,textTransform:"uppercase",marginBottom:12}}>Progress Tracker</div>
+        <div style={{display:"flex",gap:10,marginBottom:14}}>
+          {[{l:"Today",v:totalDone,c:"#C95EA7"},{l:"All Time",v:allTime,c:"#5EC97B"},{l:"Streak",v:streak,c:"#E8B84B"}].map((s,i)=>(
+            <div key={i} style={{flex:1,background:C2,borderRadius:10,padding:"10px 8px",textAlign:"center"}}>
+              <div style={{fontSize:22,fontWeight:800,color:s.c}}>{s.v}</div>
+              <div style={{fontSize:10,color:MU,marginTop:2}}>{s.l}</div>
+            </div>
+          ))}
+        </div>
+        <button onClick={save} style={{width:"100%",padding:11,borderRadius:10,border:"none",background:saved?"#5EC97B":"#C95EA7",color:"#fff",fontWeight:800,fontSize:14,cursor:"pointer",marginBottom:12,transition:"background 0.3s"}}>{saved?"Saved!":"Save Session ("+totalDone+" exercises)"}</button>
+        {sessions.length>0&&(
+          <>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
+              <div style={{fontSize:12,color:MU,fontWeight:600}}>RECENT SESSIONS</div>
+              <button onClick={()=>{lss("ms_sessions",[]);setSessions([]);}} style={{fontSize:11,color:"#E85E5E",background:"transparent",border:"none",cursor:"pointer"}}>Clear all</button>
+            </div>
+            {sessions.slice(0,6).map((s,i)=>(
+              <div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"7px 0",borderBottom:i<Math.min(sessions.length,6)-1?"1px solid #2A2A38":"none"}}>
+                <div><div style={{fontSize:13,fontWeight:600}}>{s.date}</div><div style={{fontSize:11,color:MU}}>{s.time}</div></div>
+                <div style={{fontSize:14,fontWeight:800,color:"#C95EA7"}}>{s.c} done</div>
+              </div>
+            ))}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function WarmupTab(){
+  const [mode,setMode]=useState("warmup");
+  const [chk,setChk]=useState({});
+  const [exp,setExp]=useState({});
+  const [tKey,setTKey]=useState(null);
+  const [rem,setRem]=useState(0);
+  const tR=useRef(null);
+  useEffect(()=>()=>clearInterval(tR.current),[]);
+  const list=WC[mode];
+  const startT=(dur,k)=>{clearInterval(tR.current);setTKey(k);setRem(dur);tR.current=setInterval(()=>setRem(r=>{if(r<=1){clearInterval(tR.current);setTKey(null);return 0;}return r-1;}),1000);};
+  const done=list.filter((_,i)=>chk[`${mode}-${i}`]).length;
+  const col=mode==="warmup"?"#E8B84B":"#5EADC9";
+  return(
+    <div style={{padding:"16px 16px 0"}}>
+      <div style={{display:"flex",gap:8,marginBottom:14}}>
+        {["warmup","cooldown"].map(m=>(
+          <button key={m} onClick={()=>{setMode(m);setChk({});setExp({});}} style={{flex:1,padding:10,borderRadius:12,border:`2px solid ${mode===m?(m==="warmup"?"#E8B84B":"#5EADC9"):"#2A2A38"}`,background:mode===m?(m==="warmup"?"#E8B84B22":"#5EADC922"):"transparent",color:mode===m?(m==="warmup"?"#E8B84B":"#5EADC9"):MU,fontWeight:700,fontSize:13,cursor:"pointer"}}>
+            {m==="warmup"?"Warm-Up":"Cool-Down"}
+          </button>
+        ))}
+      </div>
+      <div style={{background:CA,border:`1px solid ${col}40`,borderRadius:14,padding:"12px 14px",marginBottom:12}}>
+        <div style={{fontSize:12,color:MU,lineHeight:1.6}}>{mode==="warmup"?"Complete this BEFORE every workout — about 5-7 minutes. Gets blood flowing and prevents injury.":"Complete this AFTER every workout — about 10-12 minutes. Reduces soreness and starts the recovery process."}</div>
+      </div>
+      <div style={{display:"flex",justifyContent:"space-between",marginBottom:6,fontSize:12,color:MU}}><span>Progress</span><span style={{color:col,fontWeight:700}}>{done}/{list.length}</span></div>
+      <div style={{background:"#2A2A38",borderRadius:8,height:6,marginBottom:14}}><div style={{width:`${(done/list.length)*100}%`,height:"100%",background:col,borderRadius:8,transition:"width 0.3s"}}/></div>
+      {list.map((ex,i)=>{
+        const k=`${mode}-${i}`;const isDone=chk[k];const isOpen=exp[k];const isRun=tKey===k;
+        return(
+          <div key={i} style={{background:isDone?`${col}12`:CA,border:`1px solid ${isDone?col+"50":"#2A2A38"}`,borderRadius:14,marginBottom:9,overflow:"hidden"}}>
+            <div style={{display:"flex",alignItems:"center",padding:"13px 14px",gap:11,cursor:"pointer"}} onClick={()=>setExp(p=>({...p,[k]:!p[k]}))}>
+              <div onClick={e=>{e.stopPropagation();setChk(p=>({...p,[k]:!p[k]}));}} style={{width:26,height:26,borderRadius:8,border:`2px solid ${isDone?col:"#44445A"}`,background:isDone?col:"transparent",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,cursor:"pointer"}}>{isDone&&<span style={{fontSize:13,color:"#fff"}}>✓</span>}</div>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{fontWeight:700,fontSize:14,color:isDone?MU:TX,textDecoration:isDone?"line-through":"none"}}>{ex.name}</div>
+                <div style={{display:"flex",gap:6,marginTop:4,flexWrap:"wrap"}}>
+                  <span style={{fontSize:11,color:col,background:`${col}18`,padding:"2px 8px",borderRadius:6,fontWeight:600}}>{ex.dur}s</span>
+                  {ex.cs&&<span style={{fontSize:10,color:"#5EC97B",background:"#5EC97B18",padding:"2px 8px",borderRadius:6,fontWeight:600}}>C-safe</span>}
+                </div>
+              </div>
+              <button onClick={e=>{e.stopPropagation();if(isRun){clearInterval(tR.current);setTKey(null);}else startT(ex.dur,k);}} style={{padding:"6px 10px",borderRadius:8,border:"none",background:isRun?"#E85E5E22":`${col}22`,color:isRun?"#E85E5E":col,fontSize:11,fontWeight:700,cursor:"pointer",flexShrink:0}}>{isRun?`${rem}s`:"Go"}</button>
+            </div>
+            {isOpen&&<div style={{borderTop:"1px solid #2A2A38",padding:"10px 14px",background:C2}}><div style={{fontSize:13,color:TX,lineHeight:1.6}}>{ex.tip}</div></div>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function NutritionTab(){
+  const [idx,setIdx]=useState(()=>Math.floor(Math.random()*NF.length));
+  const [flip,setFlip]=useState(false);
+  const next=()=>{setFlip(true);setTimeout(()=>{setIdx(i=>(i+1)%NF.length);setFlip(false);},200);};
+  const f=NF[idx];
+  return(
+    <div style={{padding:"16px 16px 0"}}>
+      <div style={{opacity:flip?0:1,transition:"opacity 0.2s",background:"linear-gradient(135deg,#5EC97B18,#5EC97B08)",border:"1px solid #5EC97B40",borderRadius:16,padding:20,marginBottom:12}}>
+        <div style={{fontSize:32,marginBottom:10}}>{f.e}</div>
+        <div style={{fontSize:16,fontWeight:800,marginBottom:8,color:"#5EC97B"}}>{f.t}</div>
+        <div style={{fontSize:13,color:TX,lineHeight:1.7}}>{f.f}</div>
+      </div>
+      <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
+        <div style={{flex:1,background:"#2A2A38",borderRadius:6,height:6}}><div style={{width:`${((idx+1)/NF.length)*100}%`,height:"100%",background:"linear-gradient(90deg,#5EC97B,#5EADC9)",borderRadius:6,transition:"width 0.3s"}}/></div>
+        <span style={{fontSize:11,color:MU,flexShrink:0}}>{idx+1}/{NF.length}</span>
+      </div>
+      <button onClick={next} style={{width:"100%",padding:11,borderRadius:10,border:"1px solid #5EC97B60",background:"#5EC97B18",color:"#5EC97B",fontWeight:700,fontSize:13,cursor:"pointer",marginBottom:16}}>Next Tip</button>
+      <div style={{fontSize:11,color:MU,fontWeight:700,letterSpacing:1,textTransform:"uppercase",marginBottom:10}}>Daily Targets</div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
+        {[{l:"Water",v:"1/2 bodyweight",u:"oz/day"},{l:"Protein",v:"0.7-1g",u:"per lb bodyweight"},{l:"Veggies",v:"1/2 plate",u:"each meal"},{l:"Sleep",v:"7-8 hrs",u:"non-negotiable"}].map((t,i)=>(
+          <div key={i} style={{background:CA,borderRadius:10,padding:"10px 12px",border:"1px solid #2A2A38"}}>
+            <div style={{fontSize:12,color:MU}}>{t.l}</div>
+            <div style={{fontSize:15,fontWeight:800,color:TX,marginTop:2}}>{t.v}</div>
+            <div style={{fontSize:10,color:MU}}>{t.u}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MealPlanTab(){
+  const days=["monday","tuesday","wednesday","thursday","friday","saturday","sunday"];
+  const [day,setDay]=useState("monday");
+  const [exp,setExp]=useState({});
+  const plan=MP[day];
+  const tc=plan.meals.reduce((a,m)=>a+m.cals,0);
+  const tp=plan.meals.reduce((a,m)=>a+m.protein,0);
+  return(
+    <div style={{padding:"16px 16px 0"}}>
+      <div className="sx" style={{gap:6,marginBottom:14,paddingBottom:4}}>
+        {days.map(d=>(
+          <button key={d} onClick={()=>setDay(d)} style={{flexShrink:0,padding:"6px 12px",borderRadius:10,border:`2px solid ${day===d?"#E8B84B":"#2A2A38"}`,background:day===d?"#E8B84B22":"transparent",color:day===d?"#E8B84B":MU,fontWeight:700,fontSize:11,cursor:"pointer",textTransform:"uppercase"}}>{d.slice(0,3)}</button>
+        ))}
+      </div>
+      <div style={{background:"linear-gradient(135deg,#E8B84B18,#E8B84B08)",border:"1px solid #E8B84B40",borderRadius:14,padding:"12px 16px",marginBottom:14}}>
+        <div style={{fontWeight:800,fontSize:16,color:"#E8B84B",marginBottom:8}}>{plan.label}</div>
+        <div style={{display:"flex",gap:16}}>
+          <div><div style={{fontSize:20,fontWeight:800,color:TX}}>{tc}</div><div style={{fontSize:10,color:MU}}>calories</div></div>
+          <div><div style={{fontSize:20,fontWeight:800,color:"#5EC97B"}}>{tp}g</div><div style={{fontSize:10,color:MU}}>protein</div></div>
+          <div><div style={{fontSize:20,fontWeight:800,color:"#5EADC9"}}>{plan.meals.length}</div><div style={{fontSize:10,color:MU}}>meals</div></div>
+        </div>
+      </div>
+      {plan.meals.map((m,i)=>{
+        const k=`${day}-${i}`;const isOpen=exp[k];
+        return(
+          <div key={i} style={{background:CA,border:"1px solid #2A2A38",borderRadius:14,marginBottom:9,overflow:"hidden",cursor:"pointer"}} onClick={()=>setExp(p=>({...p,[k]:!p[k]}))}>
+            <div style={{padding:"13px 14px",display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
+              <div><div style={{fontSize:10,color:"#E8B84B",fontWeight:700,textTransform:"uppercase",letterSpacing:1,marginBottom:3}}>{m.meal}</div><div style={{fontSize:15,fontWeight:700}}>{m.name}</div></div>
+              <div style={{textAlign:"right",flexShrink:0,marginLeft:8}}><div style={{fontSize:13,fontWeight:800,color:TX}}>{m.cals} cal</div><div style={{fontSize:11,color:"#5EC97B"}}>{m.protein}g protein</div></div>
+            </div>
+            {isOpen&&<div style={{borderTop:"1px solid #2A2A38",padding:"10px 14px",background:C2}}><div style={{fontSize:13,color:MU,lineHeight:1.6}}>{m.desc}</div></div>}
+          </div>
+        );
+      })}
+      <div style={{background:CA,border:"1px solid #2A2A38",borderRadius:12,padding:"12px 14px",marginTop:4}}>
+        <div style={{fontSize:11,color:MU,lineHeight:1.6}}>These are guidelines — adjust portions based on your size, goals, and hunger. Hit your protein target first, then fill in with veggies and healthy carbs.</div>
+      </div>
+    </div>
+  );
+}
+
+function QuotesTab(){
+  const [idx,setIdx]=useState(()=>Math.floor(Math.random()*QT.length));
+  const [flip,setFlip]=useState(false);
+  const [liked,setLiked]=useState(()=>ls("ms_liked_quotes",[]));
+  const next=()=>{setFlip(true);setTimeout(()=>{setIdx(i=>{let n;do{n=Math.floor(Math.random()*QT.length);}while(n===i&&QT.length>1);return n;});setFlip(false);},200);};
+  const toggleLike=()=>{const u=liked.includes(idx)?liked.filter(i=>i!==idx):[...liked,idx];setLiked(u);lss("ms_liked_quotes",u);};
+  const q=QT[idx];const isLiked=liked.includes(idx);
+  return(
+    <div style={{padding:"16px 16px 0"}}>
+      <div style={{textAlign:"center",marginBottom:16}}>
+        <div style={{opacity:flip?0:1,transition:"opacity 0.2s",background:"linear-gradient(135deg,#C97B5A22,#C97B5A08)",border:"1px solid #C97B5A50",borderRadius:20,padding:"28px 20px",marginBottom:14}}>
+          <div style={{fontSize:32,marginBottom:16,opacity:0.5}}>❝</div>
+          <div style={{fontSize:17,fontWeight:800,lineHeight:1.6,color:TX,marginBottom:12}}>{q.t}</div>
+          <div style={{fontSize:12,color:AC,fontWeight:600}}>— {q.a}</div>
+        </div>
+        <div style={{display:"flex",gap:10}}>
+          <button onClick={toggleLike} style={{flex:1,padding:11,borderRadius:10,border:`1px solid ${isLiked?"#E85E5E60":"#2A2A38"}`,background:isLiked?"#E85E5E22":"transparent",color:isLiked?"#E85E5E":MU,fontWeight:700,fontSize:13,cursor:"pointer"}}>{isLiked?"Saved":"Save"}</button>
+          <button onClick={next} style={{flex:2,padding:11,borderRadius:10,border:"1px solid #C97B5A60",background:"#C97B5A18",color:AC,fontWeight:700,fontSize:13,cursor:"pointer"}}>Next Quote</button>
+        </div>
+      </div>
+      {liked.length>0&&(
+        <div>
+          <div style={{fontSize:11,color:MU,fontWeight:700,letterSpacing:1,textTransform:"uppercase",marginBottom:10}}>Saved Quotes ({liked.length})</div>
+          {liked.map(i=>(
+            <div key={i} style={{background:CA,border:"1px solid #2A2A38",borderRadius:12,padding:"12px 14px",marginBottom:8}}>
+              <div style={{fontSize:13,fontWeight:600,color:TX,lineHeight:1.5,marginBottom:4}}>{QT[i].t}</div>
+              <div style={{fontSize:11,color:AC}}>— {QT[i].a}</div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function BuilderTab(){
+  const [wName,setWName]=useState("");
+  const [sel,setSel]=useState([]);
+  const [filter,setFilter]=useState("All");
+  const [saved,setSaved]=useState(()=>ls("ms_custom_workouts",[]));
+  const [viewing,setViewing]=useState(null);
+  const [chk,setChk]=useState({});
+  const [screen,setScreen]=useState("build");
+  const cats=["All","Glutes","Legs","Arms","Back","Core","Flex"];
+  const filtered=filter==="All"?EL:EL.filter(e=>e.cat===filter);
+  const toggle=ex=>{const has=sel.find(s=>s.name===ex.name);if(has)setSel(s=>s.filter(x=>x.name!==ex.name));else setSel(s=>[...s,{...ex,sets:"3",reps:"12",rest:45}]);};
+  const upd=(i,f,v)=>setSel(s=>s.map((e,idx)=>idx===i?{...e,[f]:v}:e));
+  const savW=()=>{if(!wName.trim()||!sel.length)return;const w={id:Date.now(),name:wName,exercises:sel,created:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"})};const u=[w,...saved].slice(0,10);lss("ms_custom_workouts",u);setSaved(u);setWName("");setSel([]);setScreen("saved");};
+  const del=id=>{const u=saved.filter(w=>w.id!==id);lss("ms_custom_workouts",u);setSaved(u);if(viewing&&viewing.id===id){setViewing(null);setScreen("saved");}};
+  if(screen==="run"&&viewing){
+    const done=viewing.exercises.filter((_,i)=>chk[`run-${i}`]).length;
+    return(
+      <div style={{padding:"16px 16px 0"}}>
+        <button onClick={()=>{setScreen("saved");setChk({});}} style={{display:"flex",alignItems:"center",gap:6,padding:"8px 14px",borderRadius:10,border:"1px solid #2A2A38",background:"transparent",color:MU,fontSize:13,cursor:"pointer",marginBottom:14}}>Back</button>
+        <div style={{fontWeight:800,fontSize:20,marginBottom:4}}>{viewing.name}</div>
+        <div style={{display:"flex",justifyContent:"space-between",marginBottom:6,fontSize:12,color:MU}}><span>Progress</span><span style={{color:AC,fontWeight:700}}>{done}/{viewing.exercises.length}</span></div>
+        <div style={{background:"#2A2A38",borderRadius:8,height:6,marginBottom:14}}><div style={{width:`${(done/viewing.exercises.length)*100}%`,height:"100%",background:AC,borderRadius:8,transition:"width 0.3s"}}/></div>
+        {done===viewing.exercises.length&&<div style={{textAlign:"center",fontSize:14,fontWeight:800,color:AC,padding:10,background:`${AC}15`,borderRadius:10,marginBottom:12}}>Custom Workout Complete!</div>}
+        {viewing.exercises.map((ex,i)=>{const isDone=chk[`run-${i}`];const col=CC[ex.cat]||AC;return(
+          <div key={i} style={{background:isDone?`${col}12`:CA,border:`1px solid ${isDone?col+"50":"#2A2A38"}`,borderRadius:14,marginBottom:9,padding:"13px 14px",display:"flex",alignItems:"center",gap:11}}>
+            <div onClick={()=>setChk(p=>({...p,[`run-${i}`]:!p[`run-${i}`]}))} style={{width:26,height:26,borderRadius:8,border:`2px solid ${isDone?col:"#44445A"}`,background:isDone?col:"transparent",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,cursor:"pointer"}}>{isDone&&<span style={{fontSize:13,color:"#fff"}}>✓</span>}</div>
+            <div style={{flex:1}}><div style={{fontWeight:700,fontSize:14,color:isDone?MU:TX,textDecoration:isDone?"line-through":"none"}}>{ex.name}</div>
+            <div style={{display:"flex",gap:5,marginTop:4,flexWrap:"wrap"}}><span style={{fontSize:11,color:col,background:`${col}18`,padding:"2px 8px",borderRadius:6,fontWeight:600}}>{ex.sets} x {ex.reps}</span>{ex.cs&&<span style={{fontSize:10,color:"#5EC97B",background:"#5EC97B18",padding:"2px 7px",borderRadius:6,fontWeight:600}}>C-safe</span>}</div></div>
+          </div>
+        );})}
+      </div>
+    );
+  }
+  return(
+    <div style={{padding:"16px 16px 0"}}>
+      <div style={{display:"flex",gap:8,marginBottom:14}}>
+        {["build","saved"].map(s=>(
+          <button key={s} onClick={()=>setScreen(s)} style={{flex:1,padding:9,borderRadius:10,border:`2px solid ${screen===s?AC:"#2A2A38"}`,background:screen===s?`${AC}22`:"transparent",color:screen===s?AC:MU,fontWeight:700,fontSize:13,cursor:"pointer"}}>
+            {s==="build"?"Build":"Saved ("+saved.length+")"}
+          </button>
+        ))}
+      </div>
+      {screen==="build"&&(
+        <>
+          <input value={wName} onChange={e=>setWName(e.target.value)} placeholder="Workout name..." style={{width:"100%",padding:"11px 14px",borderRadius:10,border:"1px solid #2A2A38",background:C2,color:TX,fontSize:14,marginBottom:12,outline:"none"}}/>
+          <div className="sx" style={{gap:6,marginBottom:12,paddingBottom:2}}>
+            {cats.map(c=>(
+              <button key={c} onClick={()=>setFilter(c)} style={{flexShrink:0,padding:"5px 12px",borderRadius:8,border:`2px solid ${filter===c?(CC[c]||AC):"#2A2A38"}`,background:filter===c?`${CC[c]||AC}22`:"transparent",color:filter===c?(CC[c]||AC):MU,fontSize:11,fontWeight:700,cursor:"pointer"}}>{c}</button>
+            ))}
+          </div>
+          <div style={{fontSize:11,color:MU,marginBottom:8}}>Tap to add ({sel.length} selected)</div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:7,marginBottom:16}}>
+            {filtered.map((ex,i)=>{const s=sel.find(x=>x.name===ex.name);const col=CC[ex.cat]||AC;return(
+              <button key={i} onClick={()=>toggle(ex)} style={{padding:"6px 12px",borderRadius:20,border:`2px solid ${s?col:"#2A2A38"}`,background:s?`${col}22`:"transparent",color:s?col:MU,fontSize:12,fontWeight:s?700:500,cursor:"pointer"}}>
+                {s?"✓ ":""}{ex.name}{ex.cs?" ✅":""}
+              </button>
+            );})}
+          </div>
+          {sel.length>0&&(
+            <>
+              <div style={{fontSize:11,color:MU,fontWeight:700,marginBottom:8}}>Customize</div>
+              {sel.map((ex,i)=>{const col=CC[ex.cat]||AC;return(
+                <div key={i} style={{background:CA,border:`1px solid ${col}40`,borderRadius:12,padding:"12px 14px",marginBottom:8}}>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
+                    <div style={{fontWeight:700,fontSize:14}}>{ex.name}</div>
+                    <button onClick={()=>toggle(ex)} style={{fontSize:11,color:"#E85E5E",background:"transparent",border:"none",cursor:"pointer"}}>Remove</button>
+                  </div>
+                  <div style={{display:"flex",gap:8}}>
+                    {[["sets","Sets"],["reps","Reps"],["rest","Rest (s)"]].map(([f,l])=>(
+                      <div key={f} style={{flex:1}}>
+                        <div style={{fontSize:10,color:MU,marginBottom:3}}>{l}</div>
+                        <input value={ex[f]} onChange={e=>upd(i,f,e.target.value)} style={{width:"100%",padding:"6px 10px",borderRadius:8,border:"1px solid #2A2A38",background:C2,color:TX,fontSize:13,outline:"none"}}/>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );})}
+              <button onClick={savW} disabled={!wName.trim()} style={{width:"100%",padding:12,borderRadius:10,border:"none",background:wName.trim()?AC:"#2A2A38",color:wName.trim()?"#fff":MU,fontWeight:800,fontSize:14,cursor:wName.trim()?"pointer":"default",marginTop:4}}>Save Workout</button>
+            </>
+          )}
+        </>
+      )}
+      {screen==="saved"&&(
+        saved.length===0?(
+          <div style={{textAlign:"center",padding:"40px 20px",color:MU}}>
+            <div style={{fontSize:40,marginBottom:12}}>🏗️</div>
+            <div style={{fontSize:16,fontWeight:700,marginBottom:6}}>No saved workouts yet</div>
+            <button onClick={()=>setScreen("build")} style={{marginTop:12,padding:"10px 20px",borderRadius:10,border:`1px solid ${AC}`,background:`${AC}18`,color:AC,fontWeight:700,fontSize:13,cursor:"pointer"}}>Build Now</button>
+          </div>
+        ):(
+          saved.map(w=>(
+            <div key={w.id} style={{background:CA,border:"1px solid #2A2A38",borderRadius:14,padding:14,marginBottom:10}}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:8}}>
+                <div><div style={{fontWeight:800,fontSize:16}}>{w.name}</div><div style={{fontSize:11,color:MU,marginTop:2}}>{w.exercises.length} exercises</div></div>
+                <button onClick={()=>del(w.id)} style={{fontSize:12,color:"#E85E5E",background:"transparent",border:"none",cursor:"pointer"}}>✕</button>
+              </div>
+              <div style={{display:"flex",flexWrap:"wrap",gap:5,marginBottom:10}}>
+                {w.exercises.slice(0,4).map((ex,j)=>(
+                  <span key={j} style={{fontSize:11,padding:"2px 9px",borderRadius:6,background:`${CC[ex.cat]||AC}18`,color:CC[ex.cat]||AC,fontWeight:600}}>{ex.name}</span>
+                ))}
+                {w.exercises.length>4&&<span style={{fontSize:11,color:MU}}>+{w.exercises.length-4} more</span>}
+              </div>
+              <button onClick={()=>{setViewing(w);setChk({});setScreen("run");}} style={{width:"100%",padding:10,borderRadius:10,border:"none",background:AC,color:"#fff",fontWeight:700,fontSize:13,cursor:"pointer"}}>Start Workout</button>
+            </div>
+          ))
+        )
+      )}
+    </div>
+  );
+}
+
+function App(){
+  const [activeTab,setActiveTab]=useState("glutes");
+  const [activeDay,setActiveDay]=useState(0);
+  const [checked,setChecked]=useState({});
+  const [expanded,setExpanded]=useState({});
+  const [mainTab,setMainTab]=useState("workout");
+  const [showSched,setShowSched]=useState(false);
+  const workout=WO[activeTab];
+  const day=workout.days[activeDay];
+  const toggleCheck=i=>{const k=`${activeTab}-${activeDay}-${i}`;setChecked(p=>({...p,[k]:!p[k]}));};
+  const toggleExp=i=>{const k=`${activeTab}-${activeDay}-${i}`;setExpanded(p=>({...p,[k]:!p[k]}));};
+  const done=day.exercises.filter((_,i)=>checked[`${activeTab}-${activeDay}-${i}`]).length;
+  const prog=Math.round((done/day.exercises.length)*100);
+  const totalDone=Object.keys(checked).filter(k=>checked[k]).length;
+  const TABS=[
+    {k:"workout",i:"🏋️",l:"Workout"},{k:"warmup",i:"🔥",l:"Warm-Up"},
+    {k:"timer",i:"⏱",l:"Timer"},{k:"progress",i:"📊",l:"Progress"},
+    {k:"nutrition",i:"🥗",l:"Nutrition"},{k:"meals",i:"🍽️",l:"Meals"},
+    {k:"quotes",i:"💬",l:"Quotes"},{k:"builder",i:"🏗️",l:"Builder"},
+  ];
+  return(
+    <div style={{background:BG,minHeight:"100vh",color:TX,maxWidth:480,margin:"0 auto",paddingBottom:100}}>
+      <div style={{background:"linear-gradient(135deg,#1A1228,#1A1A22)",padding:"22px 20px 16px",borderBottom:"1px solid #2A2A38"}}>
+        <div style={{fontSize:10,letterSpacing:3,color:AC,textTransform:"uppercase",marginBottom:4}}>Your Personal Trainer</div>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div style={{fontSize:24,fontWeight:800,letterSpacing:-1}}>Mama Strong 💪</div>
+          <button onClick={()=>setShowSched(s=>!s)} style={{padding:"6px 12px",borderRadius:16,border:`1px solid ${AC}60`,background:`${AC}18`,color:AC,fontSize:11,fontWeight:700,cursor:"pointer"}}>{showSched?"✕":"Schedule"}</button>
+        </div>
+        {showSched&&(
+          <div style={{marginTop:10,background:CA,borderRadius:12,padding:"10px 14px",border:"1px solid #2A2A38"}}>
+            {WK.map((item,i)=>(
+              <div key={i} style={{display:"flex",gap:10,padding:"5px 0",borderBottom:i<6?"1px solid #2A2A38":"none",alignItems:"center"}}>
+                <span style={{width:30,fontSize:11,fontWeight:800,color:AC,flexShrink:0}}>{item.d}</span>
+                <span style={{fontSize:12}}>{item.w}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="sx" style={{background:CA,borderBottom:"1px solid #2A2A38"}}>
+        {TABS.map(t=>(
+          <button key={t.k} onClick={()=>setMainTab(t.k)} style={{flexShrink:0,minWidth:60,padding:"10px 8px",border:"none",borderBottom:mainTab===t.k?`3px solid ${AC}`:"3px solid transparent",background:"transparent",color:mainTab===t.k?AC:MU,fontWeight:mainTab===t.k?700:500,fontSize:10,cursor:"pointer",textAlign:"center"}}>
+            <div style={{fontSize:16}}>{t.i}</div>
+            <div style={{marginTop:1,whiteSpace:"nowrap"}}>{t.l}</div>
+          </button>
+        ))}
+      </div>
+      {mainTab==="workout"&&(
+        <>
+          <div className="sx" style={{gap:6,padding:"10px 16px",background:"#16161E",borderBottom:"1px solid #2A2A38"}}>
+            {Object.entries(WO).map(([key,val])=>(
+              <button key={key} onClick={()=>{setActiveTab(key);setActiveDay(0);}} style={{flexShrink:0,padding:"6px 11px",borderRadius:18,border:activeTab===key?`2px solid ${val.color}`:"2px solid transparent",background:activeTab===key?`${val.color}22`:"#2A2A38",color:activeTab===key?val.color:MU,fontWeight:activeTab===key?700:500,fontSize:11,cursor:"pointer"}}>{val.icon} {val.label}</button>
+            ))}
+          </div>
+          <div style={{margin:"14px 16px 0",background:`linear-gradient(135deg,${workout.color}18,${workout.color}08)`,border:`1px solid ${workout.color}40`,borderRadius:14,padding:"14px 16px"}}>
+            <div style={{fontSize:20,fontWeight:800}}>{workout.icon} {workout.label}</div>
+            <div style={{fontSize:12,color:MU,marginTop:3}}>{workout.subtitle}</div>
+          </div>
+          <div className="sx" style={{gap:6,padding:"10px 16px 0"}}>
+            {workout.days.map((_,i)=>(
+              <button key={i} onClick={()=>setActiveDay(i)} style={{flexShrink:0,padding:"5px 11px",borderRadius:10,border:activeDay===i?`2px solid ${workout.color}`:"2px solid #2A2A38",background:activeDay===i?`${workout.color}25`:"transparent",color:activeDay===i?workout.color:MU,fontSize:11,fontWeight:700,cursor:"pointer"}}>D{i+1}</button>
+            ))}
+          </div>
+          <div style={{padding:"10px 16px 0"}}>
+            <div style={{fontWeight:700,fontSize:15}}>{day.day}</div>
+            <div style={{fontSize:12,color:MU,marginTop:2}}>{day.focus}</div>
+          </div>
+          <div style={{padding:"10px 16px 8px"}}>
+            <div style={{display:"flex",justifyContent:"space-between",marginBottom:5,fontSize:12,color:MU}}><span>Progress</span><span style={{color:workout.color,fontWeight:700}}>{done}/{day.exercises.length}</span></div>
+            <div style={{background:"#2A2A38",borderRadius:8,height:7,overflow:"hidden"}}><div style={{width:`${prog}%`,height:"100%",background:`linear-gradient(90deg,${workout.color},${workout.color}BB)`,borderRadius:8,transition:"width 0.4s"}}/></div>
+            {prog===100&&<div style={{marginTop:8,textAlign:"center",fontSize:13,fontWeight:700,color:workout.color,padding:8,background:`${workout.color}15`,borderRadius:10}}>Workout Complete! Save in the Progress tab!</div>}
+          </div>
+          <div style={{padding:"4px 16px"}}>
+            {day.exercises.map((ex,i)=>{
+              const k=`${activeTab}-${activeDay}-${i}`;const isDone=checked[k];const isOpen=expanded[k];
+              return(
+                <div key={i} style={{background:isDone?`${workout.color}12`:CA,border:`1px solid ${isDone?workout.color+"50":"#2A2A38"}`,borderRadius:14,marginBottom:9,overflow:"hidden"}}>
+                  <div style={{display:"flex",alignItems:"center",padding:"12px 14px",gap:10,cursor:"pointer"}} onClick={()=>toggleExp(i)}>
+                    <div onClick={e=>{e.stopPropagation();toggleCheck(i);}} style={{width:26,height:26,borderRadius:8,border:`2px solid ${isDone?workout.color:"#44445A"}`,background:isDone?workout.color:"transparent",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,cursor:"pointer"}}>{isDone&&<span style={{fontSize:13,color:"#fff"}}>✓</span>}</div>
+                    <div style={{flex:1,minWidth:0}}>
+                      <div style={{fontWeight:700,fontSize:14,color:isDone?MU:TX,textDecoration:isDone?"line-through":"none"}}>{ex.name}</div>
+                      <div style={{display:"flex",gap:5,marginTop:4,flexWrap:"wrap"}}>
+                        <span style={{fontSize:11,color:workout.color,background:`${workout.color}18`,padding:"2px 7px",borderRadius:6,fontWeight:600}}>{ex.sets} x {ex.reps}</span>
+                        {ex.rest>0&&<span style={{fontSize:11,color:MU,background:"#2A2A38",padding:"2px 7px",borderRadius:6}}>{ex.rest}s rest</span>}
+                        {ex.cs&&<span style={{fontSize:10,color:"#5EC97B",background:"#5EC97B18",padding:"2px 7px",borderRadius:6,fontWeight:600}}>C-safe</span>}
+                      </div>
+                    </div>
+                    <div style={{fontSize:11,color:MU,flexShrink:0}}>{isOpen?"▲":"▼"}</div>
+                  </div>
+                  {isOpen&&(
+                    <div style={{borderTop:"1px solid #2A2A38",padding:"10px 14px",background:C2}}>
+                      <div style={{fontSize:10,color:workout.color,fontWeight:700,marginBottom:4,textTransform:"uppercase",letterSpacing:1}}>Trainer Tip</div>
+                      <div style={{fontSize:13,color:TX,lineHeight:1.6}}>{ex.tip}</div>
+                      {ex.cs&&<div style={{fontSize:11,color:"#5EC97B",marginTop:8,background:"#5EC97B12",padding:"6px 10px",borderRadius:8}}>{CN}</div>}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          <div style={{margin:"4px 16px 20px",background:"#5EC97B12",border:"1px solid #5EC97B40",borderRadius:12,padding:"10px 14px"}}>
+            <div style={{fontSize:11,color:"#5EC97B",fontWeight:700,marginBottom:3}}>C-Section Safe Design</div>
+            <div style={{fontSize:11,color:MU,lineHeight:1.6}}>No crunches. No sit-ups. Your core rebuilds safely from the inside out.</div>
+          </div>
+        </>
+      )}
+      {mainTab==="warmup"&&<WarmupTab/>}
+      {mainTab==="timer"&&<TimerTab/>}
+      {mainTab==="progress"&&<ProgressTab totalDone={totalDone}/>}
+      {mainTab==="nutrition"&&<NutritionTab/>}
+      {mainTab==="meals"&&<MealPlanTab/>}
+      {mainTab==="quotes"&&<QuotesTab/>}
+      {mainTab==="builder"&&<BuilderTab/>}
+      <div style={{height:20}}/>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+</script>
+</body>
+</html>
